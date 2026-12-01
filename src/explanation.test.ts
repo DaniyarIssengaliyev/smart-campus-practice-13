@@ -45,10 +45,17 @@ describe('Practice #11: mock explanation feature', () => {
     expect(result.explanation).toContain('current time');
   });
 
-  it('explains invalid booking duration', async () => {
-    const result = await explainAvailability(input('r4', 800, 921), { delayMs: 0 });
+  it('explains invalid booking duration with TOO_LONG reason code', async () => {
+    const request = input('r4', 800, 921);
+
+    expect(request.isAvailable).toBe(false);
+    expect(request.reasonCode).toBe('TOO_LONG');
+
+    const result = await explainAvailability(request, { delayMs: 0 });
+    expect(result.source).toBe('mock');
     expect(result.explanation).toContain('120-minute');
   });
+
 
   it('rejects empty room labels', () => {
     expect(() => validateExplanationInput({ ...input('r1', 600, 660), roomLabel: '' })).toThrow();
