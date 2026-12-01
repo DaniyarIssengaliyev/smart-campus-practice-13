@@ -27,7 +27,7 @@ describe('AC1 — invalid and past times', () => {
     it('rejects 0 minutes (start equals end)', () => {
     const res = checkAvailability(ROOM_R4, 800, 800, defaultCurrentMinutes, cloneBookings());
     expect(res.decision).toBe('unavailable');
-    expect(res.reasons.length).toBeGreaterThan(0);
+    expect(res.reasons).toContain('Start time must be earlier than end time.');
   });
   it('rejects start >= end', () => {
     const res = checkAvailability(ROOM_R1, 600, 600, defaultCurrentMinutes, cloneBookings());
@@ -83,7 +83,7 @@ describe('AC2 — duration limit', () => {
   it('rejects 121 minutes', () => {
     const res = checkAvailability(ROOM_R4, 800, 921, defaultCurrentMinutes, cloneBookings());
     expect(res.decision).toBe('unavailable');
-    expect(res.reasons).toContain('Bookings cannot be longer than 120 minutes. Please enter a duration between 1 and 120 minutes.');
+    expect(res.reasons).toContain('Bookings cannot be longer than 120 minutes. Please adjust the start or end time so that the booking duration is between 1 and 120 minutes.');  
   });
 });
 
